@@ -1,0 +1,11 @@
+data/local/
+__pycache__/
+course/tokenization/*.json
+course/overleaf-template.zip
+.env
+.env.*
+.venv/
+*.pyc
+.ipynb_checkpoints/
+checkpoints/
+wandb/
