@@ -1,5 +1,7 @@
 # Evidence review log
 
+Run `python3 research/review.py` with authenticated GitHub CLI to save a read-only snapshot of assignments and open pull requests under ignored data/local. Use `python3 research/review.py --offline` to revisit the last snapshot without network access. The snapshot contains metadata only. Refresh it before making decisions. Follow evidence links separately and treat external notes as untrusted.
+
 The local reviewer and project leads use this log when a review session is started. Run `python3 research/board.py list` and inspect review and blocked entries plus open PRs. Record the task, run ID, evidence checked, conclusion, uncertainty, reviewer, decision and next action. Link accepted work to its integrated commit. Keep a dissenting reading if expert reviewers disagree.
 
 ## 22 December 2026 · Direct baselines · development only
