@@ -4,23 +4,24 @@ Status on 22 December 2026 · [Course protocol](course/plan.md) · [Paper propos
 
 **Main question.** Can historical language adaptation improve modern English translations of Early New High German (ENHG) fencing instructions and help distinguish textually supported interpretations from plausible reconstructions?
 
-## First meeting
+## Working together
 
-Agree on the primary model and GPU budget, who can assess historical German and fencing terminology, and which two people will review ambiguous cases. Claim work by replacing “Open” in the owner column with a GitHub handle. The suggested roles describe expertise. No assignments have been made. Use task IDs in issues, branches and pull requests.
+[Live board](https://martilut.github.io/nlp-project-ancient-languages/) · [Protocol and commands](docs/PROTOCOL.md) · [Task catalog](docs/tasks.json) · [Results and decisions](research/REVIEW.md)
 
-| ID | Owner | Suggested role | Deliverable and completion check | Depends on |
-|---|---|---|---|---|
-| C1 | Open | NLP | Run direct translation on Meyer dev. Save settings, predictions, runtime and a count of incomplete outputs | Ready |
-| C2 | Open | NLP | Verify published RIDGES scoring and reproduce a competitor. Train and select a contextual normalizer on dev | Ready |
-| C3 | Open | Fencing researcher | Pilot an annotation guide on dev including actor, movement, timing, possible readings and uncertainty. Select 20–30 test IDs by source before scoring | Ready |
-| C4 | Open | Evaluation | Implement paired chrF, BLEU, fragmentation and uncertainty estimates. Verify on toy predictions and dev | Ready |
-| C5 | Open | NLP | Freeze the model and prompts. Run paired raw and normalized translations once on the same held-out passages | C1, C2, C3, C4 |
-| C6 | Open | Both | Blind the outputs, review errors, report null results and reproduce tables. Submit the PDF and GitHub URL | C5 |
-| P1 | Open | Historical linguistics | Verify Danzig, Ringeck and general prose against exact editions. Deliver eligibility decisions and independent references | Can start in parallel |
-| P2 | Open | NLP | Run controlled adaptation and retrieval experiments with a fixed comparison budget | C1, C4 |
-| P3 | Open | Both | Adjudicate multiple readings, evaluate transfer and write the paper | P1, P2 |
+The catalog is a starting point. Agents may propose new questions and choose methods. GitHub stores ownership and progress on the separate research-state branch. No edits to this document are needed to reserve tasks. Use distinct checkouts and submit one reviewable contribution per branch.
+
+| Workstream | Ready to explore | Later decision |
+|---|---|---|
+| Data and scholarship | A1–A3, P1–P4 | Decide which witnesses and literature comparisons are defensible |
+| Models | C1 replication, B1–B4, F1, N1–N2 | Choose a primary system on dev within compute limits |
+| Evaluation | C2–C4, E1 | Check scoring, technical senses and failures before H1, H2 and C5 |
+| Publication | P5–P9, H3–H5, S1–S3 | Evaluate transfer, controls and disagreements before broader claims |
+
+Phase 1 prioritizes H1 and H2. Phase 2 preparation can run in parallel. Additional hypotheses can start earlier if resources allow. These experiments inform a historian's analysis of evidence. A fluent English rendering alone cannot resolve an ambiguous technique.
 
 ## What is already done
+
+- **Translation.** [Direct T4 baselines](research/REVIEW.md) ran on all 98 development passages. Qwen3-4B gained 11.26 corpus chrF over NLLB but made technical and language errors. H2 has exploratory estimates only.
 
 - **Meyer.** 484 train, 98 dev and 118 test passages across three weapons. [Frozen IDs](data/meyer-splits.csv) preserve earlier tokenizer partitions. Thirty train/dev pairs received an excerpt-level alignment check. Test English is stored separately. Earlier descriptive tokenizer counts used the whole book.
 - **Normalization.** RIDGES has 71,567 usable pairs and Anselm has 325,932. [Baseline code](data/ridges_dev.py) gives development word accuracy of 46.597% and 82.408% for RIDGES identity and dictionary, and 30.163% and 83.409% for Anselm. Three malformed RIDGES records were excluded. Reconcile this with any published score.
@@ -32,7 +33,7 @@ Agree on the primary model and GPU budget, who can assess historical German and 
 
 Start with C1–C4 in parallel. Use the same frozen passage IDs for every paired comparison. Keep English test references out of prompts and all development decisions.
 
-1. **Establish translation baselines.** Start on development data with native tokenizers. Candidates are Gemma 3 4B, Qwen3 4B or 8B, and NLLB-200 distilled 600M using German as the source language proxy. Choose a primary system within the measured budget. Record checkpoint revision, quantization, prompt, context, decoding, failures and runtime.
+1. **Extend translation baselines.** Start on development data with native tokenizers. Candidates are Qwen3 8B or 14B and Gemma 3 4B or 12B alongside the existing controls. Test memory first. A 32B or larger reference is optional with approved hardware. Compare adapted smaller models against larger base models to assess whether domain learning offsets size. Choose a primary system within the measured budget. Record checkpoint revision, quantization, prompt, context, decoding, failures and runtime.
 2. **Benchmark spelling normalization.** Compare identity, training dictionary and a contextual system on RIDGES using exact word accuracy and mean word CER. Use Anselm as a second check. Verify the strongest published result on the same task and split before making a SOTA claim. The course bonus remains uncertain.
 3. **H1 · Does spelling normalization improve translation?** Translate each Meyer passage raw and automatically normalized with the same model and direct prompt. Primary effect is normalized minus raw corpus chrF. Report sacreBLEU, chapter uncertainty and examples where changing spelling alters the technique.
 4. **H2 · Does fragmentation predict error?** Reuse the raw translations. Correlate each model’s source split-word rate with 100 minus sentence chrF using Spearman within model. Check length, weapon and unseen vocabulary. Compare with blinded human errors when available. This estimates association.

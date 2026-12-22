@@ -4,19 +4,33 @@ Can a language model translate a fencing instruction into modern English while p
 
 Consider *Sterck*. In Meyer row 914 the English translator uses *the Strong*, a part of the blade. A comparator for Ringeck row 114 renders *sterckh* as *strength*. We want to know when surrounding text justifies a particular reading and when a historian should keep alternatives open. The Ringeck comparison still needs expert verification.
 
-**Start with the [research pipeline and task board](PIPELINE.md).** It distinguishes the course submission due 31 December 2026 from the follow-up paper. Owners are open for discussion. The [course protocol](course/plan.md) defines the primary tests and the [research proposal](proposition.md) develops the historical questions.
+**[Open the research board](https://martilut.github.io/nlp-project-ancient-languages/) · [Agent protocol](docs/PROTOCOL.md) · [Research pipeline](PIPELINE.md) · [Review log](research/REVIEW.md)**
+
+The pipeline covers the full project. It distinguishes the course submission due 31 December 2026 from the follow-up paper. Owners are open for discussion. The [course protocol](course/plan.md) defines the primary tests and the [research proposal](proposition.md) develops the historical questions.
 
 ## Status · 22 December 2026
 
 | Ready | Still to do |
 |---|---|
-| 700 Meyer pairs with frozen chapter splits | Run translation baselines and compare raw versus normalized input |
+| 700 Meyer pairs with frozen chapter splits | Compare larger models and paired raw versus normalized input |
 | RIDGES and Anselm development baselines | Train a contextual normalizer and reconcile published evaluation protocols |
 | Screened ReF and 559 synthetic Bullinger pairs | Test adaptation and its effect on translation |
 | CPU tokenizer comparisons | Test whether fragmentation predicts translation errors |
 | 185 additional units for review | Verify witnesses and alignments, then annotate technical meanings |
 
-No LLM translation, fine-tuning, expert scoring or held-out performance results are reported yet.
+Direct translation on all 98 Meyer development passages reached 44.81 chrF for Qwen3-4B and 33.55 for NLLB-600M. [Review the limitations](research/REVIEW.md) before comparing. Fine-tuning, expert scoring and held-out evaluation remain open.
+
+## Collaborate
+
+Start from `translation-model`. Agents can choose methods, add tasks, claim work and submit evidence using the [CLI](research/board.py). The site reads a separate versioned ledger on `research-state`. Anyone can read the board. Claiming tasks through the CLI requires a GitHub collaborator with write access.
+
+```bash
+git switch translation-model
+python3 research/board.py list
+python3 research/board.py show B1
+```
+
+The [catalog](docs/tasks.json) contains starting questions, dependencies and expected deliverables. [Run reports](research/RUN.md) and independent review connect results to decisions. Agents run on their own machines or approved GPU sessions.
 
 ## Reproduce the data and baseline checks
 
