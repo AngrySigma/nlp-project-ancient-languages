@@ -1,6 +1,6 @@
 # A1 · Does the Meyer split keep repeated passages apart?
 
-A1-yaiiov-20261223-01 · yaiiov · 23 December 2026 UTC · Exploratory draft · Review pending
+A1-yaiiov-20261223-01 · yaiiov · 23 December 2026 UTC · Exploratory audit · Ready for independent review
 
 **Keep the frozen 484/98/118 split.** Of 118 test passages, 18 share at least eight consecutive German words with a training passage. Only two share ten and none share twelve. These counts measure repeated wording. They cannot establish how much a model benefited from it.
 
